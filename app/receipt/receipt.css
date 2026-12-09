@@ -1,0 +1,513 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #171717;
+  background: #f2f3f5;
+}
+
+.receipt-page {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.receipt-toolbar {
+  width: min(100%, 1000px);
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.receipt-toolbar button {
+  background: #0751a4;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 11px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.receipt-toolbar button:hover {
+  background: #003c80;
+}
+
+.receipt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 760px;
+  margin: 0 auto;
+  padding: 36px 38px 24px;
+  background: #fff;
+  box-shadow: 0 3px 18px rgb(0 0 0 / 8%);
+}
+
+/* Faint watermark */
+.receipt::before {
+  content: "♕";
+  position: absolute;
+  z-index: -1;
+  top: 205px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 290px;
+  line-height: 1;
+  color: rgb(8 76 157 / 3.5%);
+  pointer-events: none;
+}
+
+.receipt::after {
+  content: "ASTANA\A RIA D’RAJA";
+  white-space: pre;
+  position: absolute;
+  z-index: -1;
+  top: 330px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 94px);
+  line-height: 1.1;
+  color: rgb(8 76 157 / 4%);
+  pointer-events: none;
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.business-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.business-info h1 {
+  margin: 0 0 5px;
+  color: #0751a4;
+  font-size: clamp(20px, 2.7vw, 31px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.business-info p {
+  margin: 5px 0;
+  font-size: clamp(13px, 1.7vw, 20px);
+  line-height: 1.35;
+}
+
+.business-info .phone {
+  margin-top: 10px;
+}
+
+.receipt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.receipt-meta span {
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+
+.receipt-meta strong {
+  font-size: 16px;
+  font-weight: 400;
+  border-bottom: 1px dotted #444;
+  min-width: 100px;
+  text-align: center;
+}
+
+.brand-area {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 140px;
+  height: 140px;
+  border: 5px double #0751a4;
+  outline: 2px solid #0751a4;
+  outline-offset: -10px;
+  border-radius: 50%;
+  background: #0751a4;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.crown {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.brand-name {
+  margin-top: 3px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.brand-subtitle {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.official-label {
+  width: 125px;
+  padding: 5px;
+  text-align: center;
+  background: #0751a4;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.receipt-divider {
+  margin: 26px 0 50px;
+  border-top: 1px solid #999;
+}
+
+/* Booking information */
+.booking-details {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 75px 12px minmax(0, 1fr) 125px 12px minmax(0, 0.8fr);
+  align-items: center;
+  column-gap: 8px;
+}
+
+.detail-row label {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.detail-row .colon {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-value {
+  min-width: 0;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #aaa;
+  padding: 8px 18px;
+  font-size: clamp(14px, 2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.second-label {
+  margin-left: 18px;
+}
+
+/* Notes and signature */
+.receipt-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  align-items: end;
+  gap: 28px;
+  margin-top: 25px;
+}
+
+.terms {
+  min-width: 0;
+}
+
+.attention-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-left: 0;
+}
+
+.attention-spacer {
+  width: 0;
+  flex: 1;
+}
+
+.attention-heading strong {
+  background: #0751a4;
+  color: #ffdb22;
+  padding: 3px 10px;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.terms ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.terms li {
+  padding-left: 5px;
+  margin-bottom: 5px;
+  text-align: justify;
+}
+
+.signature {
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.signature-drawing {
+  width: 160px;
+  height: 100px;
+  color: #222;
+  display: block;
+  margin: 0 auto -2px;
+}
+
+.signature-line {
+  border-top: 1px solid #333;
+  width: 100%;
+}
+
+.signature-title {
+  margin: 5px 0 2px;
+  font-size: 15px;
+}
+
+.computer-note {
+  margin: 0;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+  .receipt-page {
+    padding: 10px;
+  }
+
+  .receipt {
+    padding: 22px 16px;
+    min-height: auto;
+  }
+
+  .receipt-header {
+    gap: 12px;
+  }
+
+  .brand-area {
+    flex-basis: 100px;
+  }
+
+  .brand-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .crown {
+    font-size: 22px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+  }
+
+  .official-label {
+    width: 90px;
+    font-size: 9px;
+  }
+
+  .receipt-divider {
+    margin: 20px 0 30px;
+  }
+
+  .booking-details {
+    gap: 18px;
+  }
+
+  .detail-row {
+    grid-template-columns: 70px 10px minmax(0, 1fr);
+    row-gap: 8px;
+    column-gap: 5px;
+  }
+
+  .detail-row label {
+    font-size: 15px;
+  }
+
+  .detail-row .colon {
+    font-size: 16px;
+  }
+
+  .detail-value {
+    min-height: 40px;
+    padding: 7px 9px;
+    font-size: 15px;
+  }
+
+  .second-label {
+    grid-column: 1;
+    margin-left: 0;
+  }
+
+  .detail-row .second-label + .colon {
+    grid-column: 2;
+  }
+
+  .detail-row .second-label + .colon + .detail-value {
+    grid-column: 3;
+  }
+
+  .receipt-bottom {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 24px;
+  }
+
+  .terms ol {
+    font-size: 12px;
+  }
+
+  .attention-heading {
+    justify-content: flex-start;
+  }
+
+  .attention-spacer {
+    flex: 0 1 30px;
+  }
+
+  .signature {
+    width: 220px;
+    max-width: 100%;
+    margin-left: auto;
+  }
+}
+
+/* Print the receipt without the browser UI */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .receipt-page {
+    padding: 0;
+    min-height: auto;
+  }
+
+  .receipt-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .receipt-toolbar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  }
+
+
+  .receipt {
+    max-width: none;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 18px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .receipt-divider {
+    margin: 18px 0 30px;
+  }
+
+  .detail-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #aaa;
+  background: white;
+  padding: 8px 18px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2vw, 23px);
+  color: #171717;
+  outline: none;
+  border-radius: 0;
+}
+
+.detail-input:focus {
+  border: 1px solid #0751a4;
+  box-shadow: 0 0 3px rgb(7 81 164 / 20%);
+}
+
+  .booking-details {
+    gap: 25px;
+  }
+
+  .detail-value {
+    min-height: 38px;
+  }
+
+  .receipt-bottom {
+    margin-top: 20px;
+  }
+
+  .save-message {
+  text-align: center;
+  font-weight: 600;
+  color: #15803d;
+  margin: 10px auto;
+  }
+
+  .history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background: #eeeaff;
+  color: #6954df;
+  text-decoration: none;
+  font-weight: 600;
+  }
+
+  .history-btn:hover {
+  background: #ded6ff;
+  }
+}

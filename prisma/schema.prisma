@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Receipt {
+  id          Int      @id @default(autoincrement())
+  receiptNo   Int      @unique
+  receiptDate String
+  nama        String
+  pakej       String
+  tarikh      String
+  penginapan  String
+  jumlah      String
+  bayaran     String
+  createdAt   DateTime @default(now())
+}
