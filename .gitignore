@@ -54,3 +54,13 @@ prisma/*.db-journal
 
 # Deployment
 .vercel/
+
+# Local receipt data backup
+receipts-backup.json
+
+# SQLite migration backup
+prisma/migrations-sqlite-backup/
+
+# Temporary database migration scripts
+export-receipts.cjs
+import-receipts.cjs

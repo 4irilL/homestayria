@@ -1,6 +1,9 @@
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
+
 -- CreateTable
 CREATE TABLE "Receipt" (
-    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "id" SERIAL NOT NULL,
     "receiptNo" INTEGER NOT NULL,
     "receiptDate" TEXT NOT NULL,
     "nama" TEXT NOT NULL,
@@ -9,7 +12,9 @@ CREATE TABLE "Receipt" (
     "penginapan" TEXT NOT NULL,
     "jumlah" TEXT NOT NULL,
     "bayaran" TEXT NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Receipt_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
